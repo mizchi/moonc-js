@@ -1,0 +1,60 @@
+// MoonBit Language Service
+// Provides IDE-like functionality (hover, completion, symbols, diagnostics)
+
+export type {
+  Position,
+  Range,
+  Location,
+  CompletionItem,
+  CompletionItemKind,
+  SymbolInfo,
+  SymbolKind,
+  HoverInfo,
+  Diagnostic,
+  DiagnosticSeverity,
+  TextDocument,
+  ParseError,
+  ASTNode,
+  TopFuncDef,
+  TopTypeDef,
+  TopLetDef,
+  TopTest,
+  TopTrait,
+  TopImpl,
+  TopUsing,
+  Visibility,
+  Parameter,
+  TraitMethod,
+  TypeComponents,
+  ConstructorDecl,
+  ConstructorArg,
+  FieldDecl,
+  ErrorPayload,
+  Expr,
+  TypeExpr,
+} from "./types.ts";
+
+export {
+  initParser,
+  isParserInitialized,
+  parse,
+  parseAST,
+  hasParseErrors,
+  getParseErrors,
+  extractFunctions,
+  extractTypes,
+  extractTests,
+  findNodeAtPosition,
+  type ParserModule,
+  type ParseResult,
+} from "./parser.ts";
+
+export {
+  DocumentManager,
+  MoonBitLanguageService,
+  getDocumentSymbols,
+  getHoverInfo,
+  getCompletions,
+  type Compiler,
+  type CompilerDiagnostic,
+} from "./service.ts";
