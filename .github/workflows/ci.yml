@@ -33,7 +33,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
 
       - name: Setup assets
-        run: pnpm setup
+        run: pnpm run setup
 
       - name: Run tests
         run: pnpm test -- --run
@@ -68,7 +68,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
 
       - name: Setup assets
-        run: pnpm setup
+        run: pnpm run setup
 
       - name: Run Deno tests
         run: deno test -A --no-check tests/deno/
@@ -99,7 +99,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
 
       - name: Setup assets
-        run: pnpm setup
+        run: pnpm run setup
 
       - name: Run workerd tests
         run: pnpm test:workerd
