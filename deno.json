@@ -1,0 +1,11 @@
+{
+  "tasks": {
+    "test": "deno test -A --no-check tests/deno/",
+    "build": "just build",
+    "check": "deno check src/**/*.ts"
+  },
+  "compilerOptions": {
+    "lib": ["deno.window", "deno.unstable"]
+  },
+  "exclude": ["node_modules", "dist", ".mooncakes", "_backup", "tmp"]
+}

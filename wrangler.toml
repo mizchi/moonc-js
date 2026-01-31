@@ -8,6 +8,12 @@ compatibility_flags = ["nodejs_compat"]
 type = "CompiledWasm"
 globs = ["**/*.wasm"]
 
+# Rules for importing JSON
+[[rules]]
+type = "Data"
+globs = ["**/*.json"]
+fallthrough = true
+
 # Development
 [dev]
 port = 8787

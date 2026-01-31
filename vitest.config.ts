@@ -7,6 +7,8 @@ export default defineConfig({
       "**/dist/**",
       "**/_backup/**",
       "**/tmp/**",
+      "**/tests/workerd/**",
+      "**/tests/deno/**",
     ],
   },
 });

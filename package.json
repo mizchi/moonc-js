@@ -7,11 +7,16 @@
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "test": "vitest",
+    "test:node": "vitest --run",
+    "test:deno": "deno test -A --no-check tests/deno/",
+    "test:workerd": "vitest --run --config vitest.workerd.config.ts",
+    "test:all": "pnpm test:node && pnpm test:deno && pnpm test:workerd",
     "setup": "node scripts/setup.mjs && node scripts/gen-stdlib.mjs",
     "setup:wasm": "node scripts/setup.mjs",
     "setup:stdlib": "node scripts/gen-stdlib.mjs"
   },
   "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "^0.8.0",
     "@cloudflare/workers-types": "^4.20241230.0",
     "typescript": "^5.7.0",
     "vitest": "^3.0.0",

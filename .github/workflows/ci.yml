@@ -1,0 +1,105 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-node:
+    name: Test (Node.js)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Download moonc WASM
+        run: |
+          gh release download --repo moonbitlang/moonbit-compiler -p "moonbit-wasm.tar.gz" -D ./tmp
+          tar xzf ./tmp/moonbit-wasm.tar.gz -C ./tmp
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Setup assets
+        run: pnpm setup
+
+      - name: Run tests
+        run: pnpm test -- --run
+
+  test-deno:
+    name: Test (Deno)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Download moonc WASM
+        run: |
+          gh release download --repo moonbitlang/moonbit-compiler -p "moonbit-wasm.tar.gz" -D ./tmp
+          tar xzf ./tmp/moonbit-wasm.tar.gz -C ./tmp
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Setup assets
+        run: pnpm setup
+
+      - name: Run Deno tests
+        run: deno test -A --no-check tests/deno/
+
+  test-workerd:
+    name: Test (Cloudflare workerd)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Download moonc WASM
+        run: |
+          gh release download --repo moonbitlang/moonbit-compiler -p "moonbit-wasm.tar.gz" -D ./tmp
+          tar xzf ./tmp/moonbit-wasm.tar.gz -C ./tmp
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Setup assets
+        run: pnpm setup
+
+      - name: Run workerd tests
+        run: pnpm test:workerd
