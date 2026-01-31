@@ -5,7 +5,6 @@ target/
 _build/
 _backup/
 tmp/
-assets/
 *.log
 .DS_Store
 .wrangler/
